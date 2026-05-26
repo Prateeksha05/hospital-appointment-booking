@@ -1,0 +1,27 @@
+# Maven build output
+target/
+*.class
+*.jar
+*.war
+
+# Eclipse files
+.classpath
+.project
+.settings/
+.factorypath
+
+# IntelliJ
+.idea/
+*.iml
+
+# React / Node
+hospital-frontend/node_modules/
+hospital-frontend/build/
+hospital-frontend/.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Spring Boot logs
+*.log

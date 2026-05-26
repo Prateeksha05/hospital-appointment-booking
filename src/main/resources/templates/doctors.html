@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Doctors</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav>
+    <a href="/appointments">Appointments</a>
+    <a href="/doctors">Doctors</a>
+    <a href="/appointments/new" class="btn-primary">+ Book Appointment</a>
+</nav>
+
+<div class="container">
+    <h1>Our Doctors</h1>
+
+    <div class="doctor-grid">
+        <div class="doctor-card" th:each="doc : ${doctors}">
+            <div class="doctor-avatar">🩺</div>
+            <h3 th:text="${doc.name}"></h3>
+            <p th:text="${doc.specialization}" class="specialization"></p>
+            <a th:href="@{/appointments/new}" class="btn-primary">Book Appointment</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

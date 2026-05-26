@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Appointments</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav>
+    <a href="/appointments">Appointments</a>
+    <a href="/doctors">Doctors</a>
+    <a href="/appointments/new" class="btn-primary">+ Book Appointment</a>
+</nav>
+
+<div class="container">
+    <h1>All Appointments</h1>
+
+    <!-- Empty state -->
+    <p th:if="${#lists.isEmpty(appointments)}" class="empty-msg">
+        No appointments yet. <a href="/appointments/new">Book one now.</a>
+    </p>
+
+    <!-- Appointments table -->
+    <table th:unless="${#lists.isEmpty(appointments)}">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Patient Name</th>
+                <th>Email</th>
+                <th>Doctor</th>
+                <th>Specialization</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="a : ${appointments}">
+                <td th:text="${a.id}"></td>
+                <td th:text="${a.patientName}"></td>
+                <td th:text="${a.patientEmail}"></td>
+                <td th:text="${a.doctor != null ? a.doctor.name : 'N/A'}"></td>
+                <td th:text="${a.doctor != null ? a.doctor.specialization : ''}"></td>
+                <td th:text="${a.appointmentDate}"></td>
+                <td>
+                    <span th:classappend="${a.status == 'BOOKED'} ? 'badge-booked' : 'badge-cancelled'"
+                          th:text="${a.status}">
+                    </span>
+                </td>
+                <td>
+                    <!-- Only show Cancel button for BOOKED appointments -->
+                    <a th:if="${a.status == 'BOOKED'}"
+                       th:href="@{/appointments/cancel/{id}(id=${a.id})}"
+                       class="btn-cancel"
+                       onclick="return confirm('Cancel this appointment?')">
+                        Cancel
+                    </a>
+                    <span th:unless="${a.status == 'BOOKED'}" class="text-muted">—</span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

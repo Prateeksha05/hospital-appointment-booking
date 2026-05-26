@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav>
+    <a href="/appointments">Appointments</a>
+    <a href="/doctors">Doctors</a>
+    <a href="/appointments/new" class="btn-primary">+ Book Appointment</a>
+</nav>
+
+<div class="container">
+    <h1>Book an Appointment</h1>
+
+    <!--
+        th:action points to the POST endpoint.
+        th:object binds the form fields to the Appointment model.
+        doctorId is sent as a plain request param (not part of the model object).
+    -->
+    <form th:action="@{/appointments/book}" th:object="${appointment}" method="post" class="form-card">
+
+        <div class="form-group">
+            <label for="patientName">Patient Name</label>
+            <input type="text" id="patientName" th:field="*{patientName}"
+                   placeholder="Enter full name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="patientEmail">Email</label>
+            <input type="email" id="patientEmail" th:field="*{patientEmail}"
+                   placeholder="Enter email address" required>
+        </div>
+
+        <div class="form-group">
+            <label for="appointmentDate">Appointment Date</label>
+            <input type="date" id="appointmentDate" th:field="*{appointmentDate}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="doctorId">Select Doctor</label>
+            <select id="doctorId" name="doctorId" required>
+                <option value="">-- Choose a doctor --</option>
+                <option th:each="doc : ${doctors}"
+                        th:value="${doc.id}"
+                        th:text="${doc.name + ' (' + doc.specialization + ')'}">
+                </option>
+            </select>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">Confirm Booking</button>
+            <a href="/appointments" class="btn-secondary">Cancel</a>
+        </div>
+
+    </form>
+</div>
+
+</body>
+</html>
